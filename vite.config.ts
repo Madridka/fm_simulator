@@ -1,15 +1,11 @@
-import { defineConfig } from 'vite'
+import { fileURLToPath, URL } from 'node:url'
+import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
-import { fileURLToPath } from 'node:url'
-import vueDevTools from 'vite-plugin-vue-devtools'
+import { defineConfig } from 'vite'
 
-export default defineConfig(({ command, mode }) => ({
-  plugins: [
-    vue(),
-    mode === 'test'
-      ? undefined
-      : vueDevTools({ launchEditor: 'code' }),
-  ].filter(Boolean),
+export default defineConfig({
+  base: '/fm_simulator/',
+  plugins: [vue(), tailwindcss()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -20,8 +16,6 @@ export default defineConfig(({ command, mode }) => ({
     cors: {
       preflightContinue: true,
     },
-    port: 5173,
+    port: 4040,
   },
-
-  base: command === 'build' ? '/fm_simulator/' : '/',
-}))
+})
